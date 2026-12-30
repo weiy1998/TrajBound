@@ -6,7 +6,7 @@
 
 TrajBound segments the current range–azimuth (RA) and range–Doppler (RD) maps into background, pedestrian, cyclist and car. The model takes five consecutive RA, RD and angle–Doppler (AD) observations. A physical association module bounds motion evidence over each quantization cell. A separate decision in each direction accepts a fused prediction only if its leading class stays ahead of every competitor across the admissible weights.
 
-This PyTorch implementation includes data loading, training, evaluation, prediction, interval diagnostics, benchmarks and numerical tests. Training requires local radar recordings and labels. Prediction and benchmarking require a checkpoint and a five-frame input window. The repository excludes recordings and trained weights.
+This PyTorch implementation includes data loading, training, evaluation, prediction, interval diagnostics, benchmarks and numerical tests. Training requires local radar recordings and labels. Prediction and benchmarking require a checkpoint and a five-frame input window. 
 
 ## Run in a fresh environment
 
@@ -18,9 +18,7 @@ python -m trajbound params
 python -m unittest discover -s tests -v
 ~~~
 
-The full model has **1,125,762 trainable parameters (1.13 M)**. The tests check the parameter count, trajectory bounds, transfer equations, loss functions and data interfaces.
-
-## Train on CARRADA or CARRADA-RAC
+## Train on CARRADA
 
 Point the loader at the directory containing the sequence folders. See [the data contract](docs/DATA.md) for masks, time units and split selection. The commands below use Bash and one CUDA device. Replace the path with your dataset root.
 
@@ -43,7 +41,7 @@ python -m trajbound evaluate --data "$DATA" --checkpoint runs/rac/best.pt \
   --device cuda:0 --report runs/rac/test.json
 ~~~
 
-The defaults use FP32, Adam, 300 epochs, initial learning rate 0.0001 and a factor of 0.9 every 20 epochs. Each forward pass processes one five-frame window. The gradient is averaged over six windows per update and over the actual size of the final incomplete group. The best checkpoint maximizes the mean validation mIoU across RA and RD. The test set is evaluated separately.
+The defaults use FP32, Adam, 300 epochs, initial learning rate 0.0001 and a factor of 0.9 every 20 epochs. Each forward pass processes one five-frame window. The gradient is averaged over six windows per update and over the actual size of the final incomplete group.
 
 Each run writes the resolved config, a JSONL history, the best model and a last-epoch checkpoint with optimizer and scheduler state. Resume at an epoch boundary with the original data.
 
@@ -62,7 +60,7 @@ python -m trajbound benchmark --input runs/window.npz --checkpoint runs/carrada/
   --device cuda:0 --warmup 20 --repeats 100
 ~~~
 
-Use the corresponding config for export and bounds when the protocol or grid differs. A checkpoint stores its own model and protocol configuration. The benchmark uses the same exported five-frame window as prediction. It loads the window and checkpoint before timing. It measures repeated FP32 forward passes with batch size one, including input normalization. On CUDA it synchronizes each iteration and reports peak memory allocated by PyTorch. Disk I/O is excluded.
+Use the corresponding config for export and bounds when the protocol or grid differs. A checkpoint stores its own model and protocol configuration. The benchmark uses the same exported five-frame window as prediction. It loads the window and checkpoint before timing. It measures repeated FP32 forward passes with batch size one, including input normalization. On CUDA it synchronizes each iteration and reports peak memory allocated by PyTorch.
 
 ## Ablations
 
@@ -75,7 +73,6 @@ Use the corresponding config for export and bounds when the protocol or grid dif
 | Local IoU and grouped evaluation | evaluate with --instances /path/to/annotations_frame_oriented.json |
 | Save native-view outputs per sequence | evaluate with --dump runs/maps |
 
-Train each ablation in its own run directory. A fixed-checkpoint override changes the inference rule without retraining. Use the full model for these comparisons. The exact sampling rule for the paper's rate-matched baseline was unspecified and is left out. The bounds command exports interval tensors and averages over all common-grid candidates. Those means do not implement the paper's instance-frame-weighted table.
 
 ## Reading the source
 

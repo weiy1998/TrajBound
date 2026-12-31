@@ -89,15 +89,12 @@ accept 表示通过稳定性判据的像素。通过判据后类别可能保持�
 
 ## 5. 消融与速度
 
-- 表 III 可用 train 的 --variant 选取组件，使用 --no-margin 关闭最小间隔损失。每个模型使用独立的运行目录。
-- 表 IV 可在同一完整模型检查点用 evaluate 的 --rule local、direct、nominal、shared，或 --variant fixed_range、independent 切换。原文未给出 Matched 的具体选点规则，本工程没有自行假设。
-- 表 V 可在 evaluate 中加入 --instances 指向对应协议的逐帧实例 JSON。用 --variant static、reversed、center、full 分别统计。分组结果中的 local_iou_pct 按 RA、RD 两视图输出。
-- 测量表 VI 的推理时延与显存占用时，使用第 4 节导出的五帧窗口和训练所得的检查点。计时从输入和模型加载完成后开始，包含归一化和模型前向计算，排除文件读写。
+- 用 train 的 --variant 选取组件，使用 --no-margin 关闭最小间隔损失。每个模型使用独立的运行目录。
+- 在同一完整模型检查点用 evaluate 的 --rule local、direct、nominal、shared，或 --variant fixed_range、independent 切换。
+- 在 evaluate 中加入 --instances 指向对应协议的逐帧实例 JSON。用 --variant static、reversed、center、full 分别统计。分组结果中的 local_iou_pct 按 RA、RD 两视图输出。
+- 推理时延与显存占用时，使用五帧窗口和训练所得的检查点。
 
 ~~~bash
 python -m trajbound benchmark --input runs/window.npz --checkpoint runs/carrada/best.pt --device cuda:0 --warmup 20 --repeats 100
 ~~~
 
-## 6. 发布说明
-
-仓库包含算法实现和测试。数据集、实验训练权重、其他论文的对比网络及其成绩不随包发布。请按原始实验记录核对数据版本、预处理文件、序列划分、随机种子及掩码处理。论文没有唯一指定的工程细节列在 METHOD.md。公开发布前由作者确定代码许可证、正式引用信息和权重发布权限。

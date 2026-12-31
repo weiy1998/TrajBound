@@ -40,13 +40,7 @@ A block size of eight common range rows controls temporary tensors. Changing the
 
 At inference, the nominal fused probabilities determine a leading class. For each competitor the score uses lower weights for nonnegative excess margin terms and upper weights for negative terms. A query receives the nominal probabilities only when the smallest score strictly exceeds the specified numerical tolerance. Rejected queries keep their target-view base probabilities.
 
-During training, all valid labels supervise the nominal and base distributions. The minimum margin uses only valid labeled cells inside the common grid. The source probability differences are sorted once per class pair and range row. Prefix and suffix sums enumerate all possible switches between upper and lower weights. The minimizing switch is selected without gradient tracking. Its weighted mean is recomputed from the original source probabilities and the active endpoints, preserving gradients. Ties choose an active branch. In the manuscript example, the training margin is −1/6 and the inference score is −0.025.
-
-## Explicit implementation choices
-
-The defaults here use same spatial padding, no encoder convolution bias before batch normalization, decoder and projection biases, bilinear interpolation with align_corners=False, PyTorch initializers, linear quantiles and no additional skip connections. The map source defaults to processed. The seed 42 is an implementation default. It is not a claim about the original runs.
-
-Soft Dice uses the sum of probabilities plus the sum of one-hot labels as the denominator, with 1e-7 added to numerator and denominator. In the confusion matrix report, an absent class with zero union receives zero. Every class is included in the mean. Change and acceptance percentages use all valid view pixels, including unchanged pixels outside the common domain. The selection rule and metrics are computed before rounding. The original setting for any ambiguous convention should be checked against the experimental code if available.
+During training, all valid labels supervise the nominal and base distributions. The minimum margin uses only valid labeled cells inside the common grid. The source probability differences are sorted once per class pair and range row. Prefix and suffix sums enumerate all possible switches between upper and lower weights. The minimizing switch is selected without gradient tracking. Its weighted mean is recomputed from the original source probabilities and the active endpoints, preserving gradients. 
 
 ## Python API
 

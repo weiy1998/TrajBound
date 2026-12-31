@@ -89,4 +89,4 @@ Use the corresponding config for export and bounds when the protocol or grid dif
 | trajbound/diagnostics.py | Window export and response interval inspection |
 | tests/ | Geometry, numerical oracles, gradient and data interface checks |
 
-Please cite the original [CARRADA](https://github.com/valeoai/carrada_dataset) and [CARRADA-RAC](https://github.com/zlw9161/CARRADA-RAC) work when using those datasets. Their data and associated terms remain with their providers.
+Please cite the original [CARRADA](https://github.com/valeoai/carrada_dataset) and [CARRADA-RAC](https://github.com/zlw9161/CARRADA-RAC) work when using those datasets. 

@@ -11,7 +11,6 @@
 | RA to RD gate | 13 |
 | **Total** | **1,125,762** |
 
-The count is the sum of numel() over trainable parameters. It equals 1.125762 million, which rounds to 1.13 million. Batch normalization running statistics are buffers. 
 
 Each branch maps 1 → 32 → 64 → 256 channels through three 3D convolutions, followed by batch normalization and ReLU. Temporal kernels 3, 3 and 1 without temporal padding reduce 5 → 3 → 1 → 1. RA downsamples both image axes. RD and AD preserve Doppler resolution. Each of the three decoder stages upsamples the downsampled axes and applies a 3 × 3 convolution and ReLU, producing 64, 32 and 16 channels. There are separate 16-dimensional normalized projections and two four-class heads.
 

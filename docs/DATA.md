@@ -73,4 +73,4 @@ The evaluator doubles the tight pixel-edge box about its center, rounds outward,
 
 ## Format references
 
-The implementation follows the public interfaces for [sequence splits](https://github.com/valeoai/MVRSS/blob/master/mvrss/loaders/dataset.py), [view and mask paths](https://github.com/valeoai/MVRSS/blob/master/mvrss/loaders/dataloaders.py), [ADC timestamps](https://github.com/valeoai/carrada_dataset/blob/master/carrada_dataset/annotation_generators/rd_points_generator.py) and [calibrated annotations](https://github.com/zlw9161/CARRADA-RAC/tree/main/carrada_dataset/scripts). Public datasets can be repackaged in different layouts.
+The implementation follows the public interfaces for [sequence splits](https://github.com/valeoai/MVRSS/blob/master/mvrss/loaders/dataset.py), [view and mask paths](https://github.com/valeoai/MVRSS/blob/master/mvrss/loaders/dataloaders.py), [ADC timestamps](https://github.com/valeoai/carrada_dataset/blob/master/carrada_dataset/annotation_generators/rd_points_generator.py) and [calibrated annotations](https://github.com/zlw9161/CARRADA-RAC/tree/main/carrada_dataset/scripts).

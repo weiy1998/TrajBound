@@ -1,7 +1,5 @@
 # Method and implementation notes
 
-This guide follows the equation numbers in manuscript v56. Each observation window contains five frames. Only RA and RD receive semantic supervision.
-
 ## Trainable parameters
 
 | Component | Parameters |

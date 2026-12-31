@@ -26,4 +26,3 @@ Use the paths in [DATA.md](DATA.md) and the commands in the [README](../README.m
 
 After training, evaluate the selected checkpoint on its corresponding test split. Use `export` and `predict` on one of those windows to compare its predictions with the evaluation output from `--dump`. Use the same input window, checkpoint and device when reporting repeated timing measurements.
 
-The unit tests do not establish accuracy, inference latency or GPU memory consumption on CARRADA or CARRADA-RAC.

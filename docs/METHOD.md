@@ -44,7 +44,7 @@ During training, all valid labels supervise the nominal and base distributions. 
 
 ## Explicit implementation choices
 
-Some details cannot be recovered uniquely from a paper. The defaults here use same spatial padding, no encoder convolution bias before batch normalization, decoder and projection biases, bilinear interpolation with align_corners=False, PyTorch initializers, linear quantiles and no additional skip connections. The map source defaults to processed. The seed 42 is an implementation default. It is not a claim about the original runs.
+The defaults here use same spatial padding, no encoder convolution bias before batch normalization, decoder and projection biases, bilinear interpolation with align_corners=False, PyTorch initializers, linear quantiles and no additional skip connections. The map source defaults to processed. The seed 42 is an implementation default. It is not a claim about the original runs.
 
 Soft Dice uses the sum of probabilities plus the sum of one-hot labels as the denominator, with 1e-7 added to numerator and denominator. In the confusion matrix report, an absent class with zero union receives zero. Every class is included in the mean. Change and acceptance percentages use all valid view pixels, including unchanged pixels outside the common domain. The selection rule and metrics are computed before rounding. The original setting for any ambiguous convention should be checked against the experimental code if available.
 
